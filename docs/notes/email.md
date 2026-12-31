@@ -13,6 +13,7 @@
 - `apps/web/app/_lib/email/layout.tsx` — shared GitHub-style shell: `EmailShell` (Html/Head/Preview/card/header/footer), `PrimaryButton` (green CTA), `FallbackUrl`, + exported text/link styles. Inline styles only. All templates compose it. Satisfies `L2-EMAIL-12`.
 - `apps/web/app/_lib/email/*-email.tsx` — react-email templates: `welcome-email` (new user → login), `password-reset-email` (reset link), `password-changed-email` (security notice), `email-change-verify-email` (confirm link → NEW address), `email-changed-email` (heads-up → OLD address). Satisfies `L2-EMAIL-12`, `L2-EMAIL-16`.
 - **Consumers:** `POST /api/backflip/users` → welcome (see [[auth]]); account actions `changePassword`/`requestEmailChange`/`confirmEmailChange` → password-changed / verify / email-changed; `(auth)` actions `requestPasswordReset`/`resetPassword` → reset / password-changed. All best-effort.
+- **Dep override** (root `package.json` `resolutions`): `htmlparser2@npm:8.0.2/domutils` → `^4.1.0` (high advisory; `@react-email/render` → `html-to-text@9` → `htmlparser2@8` pins `^3`). domutils 4 is ESM-only; htmlparser2's CJS build loads it via `require(esm)` → Node ≥20.19 / ≥22.12. Drop once the chain resolves domutils ≥4.1 on its own.
 
 ## App URL
 - CTA link base = `APP_URL ?? AUTH_URL ?? NEXTAUTH_URL ?? http://localhost:3080`, `+ /backflip/login`.

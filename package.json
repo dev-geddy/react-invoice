@@ -26,6 +26,9 @@
   "engines": {
     "node": ">=20"
   },
+  "resolutions": {
+    "htmlparser2@npm:8.0.2/domutils": "^4.1.0"
+  },
   "workspaces": [
     "apps/*",
     "packages/*"
